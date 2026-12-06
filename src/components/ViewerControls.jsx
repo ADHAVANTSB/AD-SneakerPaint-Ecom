@@ -7,7 +7,7 @@ export default function ViewerControls({ theatre, onToggleTheatre }) {
   return (
     <>
       <div
-        className={`viewer-controls absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 transition-opacity duration-300 ${
+        className={`absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 transition-opacity duration-300 ${
           theatre ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
@@ -46,7 +46,7 @@ export default function ViewerControls({ theatre, onToggleTheatre }) {
 
       <button
         onClick={onToggleTheatre}
-        className={`fixed bottom-6 right-6 bg-white rounded-full shadow-lg p-2 transition-opacity duration-300 z-20 ${
+        className={`fixed bottom-6 right-6 bg-white rounded-full shadow-lg p-2 transition-opacity duration-300 ${
           theatre ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
         aria-label="Exit theatre mode"

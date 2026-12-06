@@ -24,13 +24,13 @@ export default function CustomizationPanel({ isOpen, onToggle, onModelSelect }) 
 
   return (
     <div
-      className={`customization-panel fixed top-0 right-0 h-full bg-white shadow-lg transition-all duration-300 flex ${
+      className={`fixed top-0 right-0 h-full bg-white shadow-lg transition-all duration-300 flex ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       } ${isOpen ? 'w-80' : 'w-12'} z-10`}
     >
       <button
         onClick={onToggle}
-        className="panel-toggle absolute -left-10 top-1/2 transform -translate-y-1/2 bg-white p-2 rounded-l-md shadow-md"
+        className="absolute -left-10 top-1/2 transform -translate-y-1/2 bg-white p-2 rounded-l-md shadow-md"
         aria-label={isOpen ? 'Close customization panel' : 'Open customization panel'}
       >
         {isOpen ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
@@ -52,7 +52,7 @@ export default function CustomizationPanel({ isOpen, onToggle, onModelSelect }) 
           <div className="space-y-6">
             <section>
               <div className="flex items-center space-x-2 mb-3">
-                <h3 className="text-base font-semibold">Color Presets</h3>
+                <h3 className="text-md font-semibold">Color Presets</h3>
                 <div className="relative">
                   <button
                     onClick={() => setInfoOpen((open) => !open)}
@@ -83,7 +83,7 @@ export default function CustomizationPanel({ isOpen, onToggle, onModelSelect }) 
                 <section key={section.title}>
                   <button
                     onClick={() => toggleSection(section.title)}
-                    className="w-full flex items-center justify-between text-base font-semibold mb-3 hover:text-gray-700 transition-colors"
+                    className="w-full flex items-center justify-between text-md font-semibold mb-3 hover:text-gray-700 transition-colors"
                   >
                     <span>{section.title}</span>
                     {open ? <ChevronUp size={20} /> : <ChevronDown size={20} />}

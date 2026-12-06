@@ -1,5 +1,15 @@
 import { useState } from 'react'
-import { Github, History, Info, MessageSquare, X } from 'lucide-react'
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Github,
+  History,
+  Info,
+  MessageSquare,
+  X,
+} from 'lucide-react'
 
 function FeedbackModal({ onClose }) {
   const [message, setMessage] = useState('')
@@ -78,16 +88,16 @@ export default function InfoPanel({ isOpen, onToggle }) {
   return (
     <>
       <div
-        className={`info-panel fixed top-0 left-0 h-full bg-white shadow-lg transition-all duration-300 flex ${
+        className={`fixed top-0 left-0 h-full bg-white shadow-lg transition-all duration-300 flex ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${isOpen ? 'w-80' : 'w-12'} z-10`}
       >
         <button
           onClick={onToggle}
-          className="panel-toggle absolute -right-10 top-1/2 transform -translate-y-1/2 bg-white p-2 rounded-r-md shadow-md"
+          className="absolute -right-10 top-1/2 transform -translate-y-1/2 bg-white p-2 rounded-r-md shadow-md"
           aria-label={isOpen ? 'Close info panel' : 'Open info panel'}
         >
-          {isOpen ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+          {isOpen ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
         </button>
 
         {isOpen && (
@@ -105,9 +115,11 @@ export default function InfoPanel({ isOpen, onToggle }) {
                 >
                   <History size={20} />
                   <h3 className="text-lg font-semibold">Changelog</h3>
-                  <span className="ml-auto">
-                    {changelogOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}
-                  </span>
+                  {changelogOpen ? (
+                    <ChevronUp className="ml-auto" size={20} />
+                  ) : (
+                    <ChevronDown className="ml-auto" size={20} />
+                  )}
                 </button>
                 {changelogOpen && (
                   <div className="space-y-4 text-sm text-gray-600 pl-8 border-l-2 border-gray-200">
@@ -182,14 +194,11 @@ export default function InfoPanel({ isOpen, onToggle }) {
                     href="https://github.com/ADHAVANTSB"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 transition-colors"
+                    className="inline-flex items-center space-x-2 px-4 py-2 bg-[#FF5E5B] text-white rounded-md hover:bg-[#FF5E5B]/90 transition-colors"
                   >
-                    <Github size={18} />
+                    <Github className="w-5 h-5" />
                     <span>View on GitHub</span>
                   </a>
-                  <p className="text-xs text-gray-400">
-                    Interface inspired by Sneaker Painter by Jasper Ang, MIT licensed.
-                  </p>
                 </div>
               </section>
             </div>
@@ -202,34 +211,3 @@ export default function InfoPanel({ isOpen, onToggle }) {
   )
 }
 
-function ChevronLeftIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="m15 18-6-6 6-6" />
-    </svg>
-  )
-}
-
-function ChevronRightIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  )
-}
-
-function ChevronUpIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="m18 15-6-6-6 6" />
-    </svg>
-  )
-}
-
-function ChevronDownIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  )
-}

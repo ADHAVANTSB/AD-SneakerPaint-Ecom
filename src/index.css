@@ -10,7 +10,10 @@
 
 body.theatre-mode .customization-panel,
 body.theatre-mode .info-panel,
-body.theatre-mode .viewer-controls,
-body.theatre-mode .panel-toggle {
+body.theatre-mode .viewer-controls > div:not(.theatre-mode-exit),
+body.theatre-mode button[aria-label*="Open info panel"],
+body.theatre-mode button[aria-label*="Close info panel"],
+body.theatre-mode button[aria-label*="Open customization panel"],
+body.theatre-mode button[aria-label*="Close customization panel"] {
   display: none !important;
 }
