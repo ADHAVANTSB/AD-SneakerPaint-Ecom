@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The reference interface uses a deliberately tiny 8px helper size. */
+.text-xs {
+  font-size: 0.5rem;
+  line-height: 1.5;
+}
+
+body.theatre-mode .customization-panel,
+body.theatre-mode .info-panel,
+body.theatre-mode .viewer-controls,
+body.theatre-mode .panel-toggle {
+  display: none !important;
+}
